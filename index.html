@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ôn tập</title>
+  <style>
+    :root{
+      --bg1:#f7f8ff;
+      --bg2:#eef4ff;
+      --card:#ffffff;
+      --text:#1f2430;
+      --muted:#6b7280;
+      --line:#e8ecf5;
+      --brand:#6c63ff;
+      --brand2:#8f8bff;
+      --ok:#22c55e;
+      --bad:#ef4444;
+      --shadow: 0 18px 45px rgba(20, 28, 58, .10);
+      --radius: 22px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(108,99,255,.12), transparent 28%),
+        radial-gradient(circle at top right, rgba(34,197,94,.08), transparent 24%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+    }
+    .app{
+      max-width:1200px;
+      margin:0 auto;
+      padding:24px;
+    }
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:18px;
+      padding:18px 20px;
+      background:rgba(255,255,255,.78);
+      backdrop-filter: blur(14px);
+      border:1px solid rgba(255,255,255,.7);
+      border-radius:24px;
+      box-shadow: var(--shadow);
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      min-width:0;
+    }
+    .logo{
+      width:46px;height:46px;
+      border-radius:16px;
+      background:linear-gradient(135deg, var(--brand), #9f7aea);
+      box-shadow:0 10px 22px rgba(108,99,255,.28);
+      display:grid;
+      place-items:center;
+      color:#fff;
+      font-weight:800;
+      flex:0 0 auto;
+    }
+    .brand h1{
+      margin:0;
+      font-size:18px;
+      line-height:1.2;
+    }
+    .brand p{
+      margin:3px 0 0;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .controls{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .file-wrap{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:14px;
+    }
+    input[type="file"]{
+      max-width:240px;
+      font-size:14px;
+    }
+    .btn{
+      border:0;
+      border-radius:14px;
+      padding:11px 15px;
+      font-weight:700;
+      cursor:pointer;
+      transition:.18s transform, .18s box-shadow, .18s opacity;
+      box-shadow:0 10px 22px rgba(108,99,255,.16);
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn:active{transform:translateY(0)}
+    .btn.primary{
+      color:#fff;
+      background:linear-gradient(135deg, var(--brand), var(--brand2));
+    }
+    .btn.ghost{
+      background:#fff;
+      color:var(--text);
+      border:1px solid var(--line);
+      box-shadow:none;
+    }
+
+    .progress-shell{
+      margin:14px 2px 18px;
+      background:rgba(255,255,255,.82);
+      border:1px solid rgba(255,255,255,.75);
+      border-radius:999px;
+      padding:8px;
+      box-shadow: var(--shadow);
+    }
+    .progress-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      font-size:13px;
+      color:var(--muted);
+      margin:0 6px 8px;
+    }
+    .progress{
+      height:12px;
+      border-radius:999px;
+      background:#eef2ff;
+      overflow:hidden;
+      position:relative;
+    }
+    .progress > span{
+      display:block;
+      height:100%;
+      width:0%;
+      border-radius:999px;
+      background:linear-gradient(90deg, var(--brand), #33c3ff);
+      transition:width .25s ease;
+    }
+
+    .layout{
+      display:grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(280px, .95fr);
+      gap:18px;
+      align-items:start;
+    }
+
+    .card{
+      background:rgba(255,255,255,.84);
+      backdrop-filter: blur(12px);
+      border:1px solid rgba(255,255,255,.75);
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    .question-card{
+      padding:22px;
+      min-height:520px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    .question-head{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:14px;
+    }
+    .q-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(108,99,255,.10);
+      color:#5b52e6;
+      font-size:13px;
+      font-weight:700;
+      white-space:nowrap;
+    }
+    .q-meta{
+      color:var(--muted);
+      font-size:13px;
+      margin-top:6px;
+    }
+    .question-title{
+      margin:0;
+      font-size:20px;
+      line-height:1.45;
+      letter-spacing:-.01em;
+      white-space:pre-wrap;
+    }
+
+    .options{
+      display:grid;
+      gap:10px;
+      margin-top:4px;
+    }
+    .option{
+      width:100%;
+      text-align:left;
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:16px;
+      padding:14px 14px;
+      cursor:pointer;
+      font-size:15px;
+      line-height:1.45;
+      transition:.16s transform, .16s box-shadow, .16s border-color, .16s background;
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+    }
+    .option:hover{
+      transform:translateY(-1px);
+      box-shadow:0 10px 20px rgba(20, 28, 58, .06);
+      border-color:#d8def3;
+    }
+    .option .letter{
+      width:30px;
+      height:30px;
+      border-radius:10px;
+      background:#eef2ff;
+      color:#4f46e5;
+      display:grid;
+      place-items:center;
+      font-weight:800;
+      flex:0 0 auto;
+    }
+    .option.correct{
+      background:rgba(34,197,94,.10);
+      border-color:rgba(34,197,94,.35);
+    }
+    .option.correct .letter{
+      background:rgba(34,197,94,.16);
+      color:#15803d;
+    }
+    .option.wrong{
+      background:rgba(239,68,68,.08);
+      border-color:rgba(239,68,68,.30);
+    }
+    .option.wrong .letter{
+      background:rgba(239,68,68,.14);
+      color:#b91c1c;
+    }
+
+    .side{
+      display:grid;
+      gap:18px;
+    }
+    .panel{
+      padding:18px;
+    }
+    .panel h3{
+      margin:0 0 12px;
+      font-size:15px;
+    }
+    .image-box{
+      min-height:280px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border:1px dashed #d7def0;
+      border-radius:18px;
+      overflow:hidden;
+      background:linear-gradient(180deg, #fbfcff, #f7f9ff);
+    }
+    .image-box img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+    }
+    .placeholder{
+      padding:24px;
+      text-align:center;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.55;
+    }
+    .score-grid{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      gap:10px;
+    }
+    .stat{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+    }
+    .stat .label{
+      font-size:12px;
+      color:var(--muted);
+      margin-bottom:6px;
+    }
+    .stat .value{
+      font-size:22px;
+      font-weight:800;
+      letter-spacing:-.02em;
+    }
+
+    .hint{
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.5;
+    }
+
+    .toast{
+      position:fixed;
+      top:18px;
+      left:50%;
+      transform:translateX(-50%);
+      padding:12px 18px;
+      border-radius:999px;
+      color:#fff;
+      font-weight:800;
+      box-shadow:0 18px 40px rgba(0,0,0,.14);
+      z-index:9999;
+      pointer-events:none;
+      opacity:0;
+      animation:toastIn .18s ease forwards;
+    }
+    .toast.ok{background:linear-gradient(135deg, #18b76c, #38d57f)}
+    .toast.bad{background:linear-gradient(135deg, #eb4b4b, #ff7c7c)}
+    @keyframes toastIn{
+      from{opacity:0;transform:translate(-50%,-10px) scale(.98)}
+      to{opacity:1;transform:translate(-50%,0) scale(1)}
+    }
+
+    .flash{
+      position:fixed;
+      inset:0;
+      background:rgba(80, 220, 120, .18);
+      opacity:0;
+      pointer-events:none;
+      z-index:9998;
+      animation:flash 600ms ease forwards;
+    }
+    @keyframes flash{
+      0%{opacity:0}
+      10%{opacity:1}
+      100%{opacity:0}
+    }
+
+    .heart{
+      position:fixed;
+      font-size:24px;
+      pointer-events:none;
+      z-index:9997;
+      animation:fall 5.2s linear forwards;
+      filter:drop-shadow(0 8px 8px rgba(0,0,0,.08));
+    }
+    @keyframes fall{
+      0%{transform:translateY(-12vh) scale(.8); opacity:1}
+      100%{transform:translateY(112vh) scale(1.15); opacity:0}
+    }
+
+    .empty{
+      min-height:520px;
+      display:grid;
+      place-items:center;
+      padding:30px;
+      text-align:center;
+      color:var(--muted);
+    }
+    .empty .big{
+      font-size:18px;
+      font-weight:800;
+      color:var(--text);
+      margin-bottom:8px;
+    }
+
+    @media (max-width: 980px){
+      .layout{grid-template-columns:1fr}
+      .question-card{min-height:auto}
+      .empty{min-height:360px}
+    }
+    @media (max-width: 640px){
+      .topbar{padding:16px; flex-direction:column; align-items:stretch}
+      .controls{justify-content:stretch}
+      .file-wrap{width:100%}
+      input[type="file"]{max-width:100%}
+      .btn{width:100%}
+      .question-title{font-size:18px}
+      .score-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">ÔT</div>
+        <div>
+          <h1>Ôn tập và kiểm tra</h1>
+          <p>Nhập file .docx, làm từng câu, đúng/sai có phản hồi ngay.</p>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="file-wrap">
+          <input id="fileInput" type="file" accept=".docx" />
+        </div>
+        <button id="reloadBtn" class="btn ghost">Tải lại</button>
+        <button id="finishBtn" class="btn primary" disabled>Xem kết quả</button>
+      </div>
+    </div>
+
+    <div class="progress-shell">
+      <div class="progress-row">
+        <div id="statusText">Chưa có đề.</div>
+        <div id="progressText">0 / 0</div>
+      </div>
+      <div class="progress"><span id="progressBar"></span></div>
+    </div>
+
+    <div class="layout">
+      <div id="mainCard" class="card">
+        <div id="emptyState" class="empty">
+          <div>
+            <div class="big">Chọn file .docx để bắt đầu</div>
+            <div class="hint">Web sẽ tự đọc câu hỏi, tách A/B/C/D, và phản hồi ngay khi bạn chọn đáp án.</div>
+          </div>
+        </div>
+        <div id="quizWrap" class="question-card" style="display:none">
+          <div class="question-head">
+            <div>
+              <div class="q-badge" id="qBadge">Câu 1</div>
+              <div class="q-meta" id="qMeta">Chọn đáp án phù hợp</div>
+            </div>
+            <div class="q-badge" id="qCount">0 / 0</div>
+          </div>
+          <h2 class="question-title" id="qTitle"></h2>
+          <div class="options" id="options"></div>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="card panel">
+          <h3>Hình minh họa</h3>
+          <div class="image-box" id="imageBox">
+            <div class="placeholder">
+              Ảnh trong file sẽ hiển thị ở đây nếu câu đó có hình.
+            </div>
+          </div>
+        </div>
+
+        <div class="card panel">
+          <h3>Thống kê</h3>
+          <div class="score-grid">
+            <div class="stat">
+              <div class="label">Đúng</div>
+              <div class="value" id="correctCount">0</div>
+            </div>
+            <div class="stat">
+              <div class="label">Sai</div>
+              <div class="value" id="wrongCount">0</div>
+            </div>
+            <div class="stat">
+              <div class="label">Đã làm</div>
+              <div class="value" id="doneCount">0</div>
+            </div>
+            <div class="stat">
+              <div class="label">Tổng câu</div>
+              <div class="value" id="totalCount">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card panel">
+          <h3>Gợi ý</h3>
+          <div class="hint">
+            Nếu file Word của bạn có đáp án được tô bằng một màu khác 3 đáp án còn lại, web sẽ tự nhận đáp án đó là đúng.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/pizzip@3.1.6/dist/pizzip.min.js"></script>
+  <script>
+    const state = {
+      quiz: [],
+      images: [],
+      current: 0,
+      correct: 0,
+      wrong: 0,
+      answered: false
+    };
+
+    const el = (id) => document.getElementById(id);
+
+    function showToast(text, type = "ok", ms = 1400) {
+      const node = document.createElement("div");
+      node.className = `toast ${type}`;
+      node.textContent = text;
+      document.body.appendChild(node);
+      setTimeout(() => {
+        node.style.opacity = "0";
+        node.style.transform = "translate(-50%, -10px) scale(.98)";
+        setTimeout(() => node.remove(), 180);
+      }, ms);
+    }
+
+    function flashGreen() {
+      const node = document.createElement("div");
+      node.className = "flash";
+      document.body.appendChild(node);
+      setTimeout(() => node.remove(), 650);
+    }
+
+    function launchHearts(n = 36) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      for (let i = 0; i < n; i++) {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.textContent = "💗";
+        h.style.left = Math.random() * 100 + "%";
+        h.style.fontSize = (14 + Math.random() * 22) + "px";
+        h.style.animationDelay = (Math.random() * 1.7) + "s";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 6800);
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function normalizeText(s) {
+      return String(s || "")
+        .replace(/\u00a0/g, " ")
+        .replace(/\r/g, "")
+        .replace(/[ \t]+/g, " ")
+        .trim();
+    }
+
+    function parseDocumentXml(xmlString) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(xmlString, "application/xml");
+      const ns = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+      const paragraphs = [];
+      const pNodes = doc.getElementsByTagNameNS(ns, "p");
+
+      for (const p of pNodes) {
+        let text = "";
+        const runs = [];
+        const rNodes = p.getElementsByTagNameNS(ns, "r");
+
+        for (const r of rNodes) {
+          const tNode = r.getElementsByTagNameNS(ns, "t")[0];
+          const t = tNode ? (tNode.textContent || "") : (r.textContent || "");
+          if (!t) continue;
+
+          let color = null;
+          const colorNode = r.getElementsByTagNameNS(ns, "color")[0];
+          if (colorNode) {
+            color = colorNode.getAttribute("w:val") || colorNode.getAttribute("val") || null;
+          }
+
+          runs.push({ text: t, color });
+          text += t;
+        }
+        paragraphs.push({ text: normalizeText(text), runs });
+      }
+      return paragraphs;
+    }
+
+    function collectImages(zip) {
+      const out = [];
+      Object.keys(zip.files).forEach(name => {
+        if (/^word\/media\//i.test(name)) {
+          const file = zip.file(name);
+          if (!file) return;
+          const lower = name.toLowerCase();
+          const mime = lower.endsWith(".jpg") || lower.endsWith(".jpeg")
+            ? "image/jpeg"
+            : lower.endsWith(".webp")
+              ? "image/webp"
+              : "image/png";
+          out.push(`data:${mime};base64,${file.asBase64()}`);
+        }
+      });
+      return out;
+    }
+
+    function splitQuestions(paragraphs) {
+      const idx = [];
+      for (let i = 0; i < paragraphs.length; i++) {
+        if (/^câu\s*\d+\s*[:\.]?/i.test(paragraphs[i].text) || /\bcâu\s*\d+\s*[:\.]?/i.test(paragraphs[i].text)) {
+          idx.push(i);
+        }
+      }
+      if (!idx.length) idx.push(0);
+
+      const blocks = [];
+      for (let i = 0; i < idx.length; i++) {
+        const start = idx[i];
+        const end = i + 1 < idx.length ? idx[i + 1] : paragraphs.length;
+        blocks.push(paragraphs.slice(start, end));
+      }
+      return blocks;
+    }
+
+    function getSegmentsFromRuns(blockParas) {
+      const parts = [];
+      let pos = 0;
+
+      for (const para of blockParas) {
+        for (const r of para.runs) {
+          const txt = r.text || "";
+          if (!txt) continue;
+          const start = pos;
+          pos += txt.length;
+          parts.push({ text: txt, start, end: pos, color: r.color || null });
+        }
+        const start = pos;
+        pos += 1;
+        parts.push({ text: "\n", start, end: pos, color: null });
+      }
+      return parts;
+    }
+
+    function extractOptionsAndAnswer(blockParas) {
+      const text = blockParas.map(p => p.text).join("\n");
+      const flat = normalizeText(text.replace(/\n+/g, " "));
+      const segments = getSegmentsFromRuns(blockParas);
+
+      const matches = [];
+      const re = /(^|\s)([ABCD])[\.\)]\s*/g;
+      let m;
+      while ((m = re.exec(flat)) !== null) {
+        matches.push({
+          letter: m[2].toUpperCase(),
+          start: m.index + m[1].length,
+          end: re.lastIndex
+        });
+      }
+
+      const options = { A: "", B: "", C: "", D: "" };
+      if (matches.length) {
+        for (let i = 0; i < matches.length; i++) {
+          const cur = matches[i];
+          const next = matches[i + 1];
+          const s = cur.end;
+          const e = next ? next.start : flat.length;
+          options[cur.letter] = normalizeText(flat.slice(s, e));
+        }
+      } else {
+        const regex = /\b([ABCD])[\.\)]\s*([^ABCD]*?)(?=\s+[ABCD][\.\)]|$)/gi;
+        let mm;
+        while ((mm = regex.exec(flat)) !== null) {
+          options[mm[1].toUpperCase()] = normalizeText(mm[2]);
+        }
+      }
+
+      const colorBySegment = {};
+      for (const mm of matches) {
+        const s = mm.start;
+        const e = mm.end < flat.length ? flat.length : flat.length;
+        const optionStart = mm.end;
+        const optionEnd = (() => {
+          const idx = matches.findIndex(x => x.start === mm.start && x.letter === mm.letter);
+          const next = matches[idx + 1];
+          return next ? next.start : flat.length;
+        })();
+
+        const freq = {};
+        for (const part of segments) {
+          if (part.end <= optionStart || part.start >= optionEnd) continue;
+          if (!part.color) continue;
+          const c = String(part.color).trim().replace(/^#/, "").toUpperCase();
+          freq[c] = (freq[c] || 0) + Math.min(part.end, optionEnd) - Math.max(part.start, optionStart);
+        }
+        const sorted = Object.entries(freq).sort((a, b) => b[1] - a[1]);
+        colorBySegment[mm.letter] = sorted.length ? sorted[0][0] : null;
+      }
+
+      let answer = null;
+      const colors = ["A", "B", "C", "D"].map(l => colorBySegment[l]).filter(Boolean);
+      if (colors.length) {
+        const freq = {};
+        for (const c of colors) freq[c] = (freq[c] || 0) + 1;
+        for (const l of ["A", "B", "C", "D"]) {
+          const c = colorBySegment[l];
+          if (c && freq[c] === 1) {
+            answer = l;
+            break;
+          }
+        }
+      }
+
+      if (!answer) {
+        for (const l of ["A", "B", "C", "D"]) {
+          if (/\*\s*$/.test(options[l])) {
+            answer = l;
+            options[l] = options[l].replace(/\*\s*$/, "");
+            break;
+          }
+        }
+      }
+
+      if (!answer) {
+        for (const l of ["A", "B", "C", "D"]) {
+          if (/ff0000/i.test(flat) && flat.indexOf(l + ".") !== -1) {
+            answer = l;
+            break;
+          }
+        }
+      }
+
+      return { options, answer };
+    }
+
+    function buildQuizFromDocxXml(xmlString, images) {
+      const paragraphs = parseDocumentXml(xmlString);
+      const blocks = splitQuestions(paragraphs);
+      const quiz = [];
+
+      for (let i = 0; i < blocks.length; i++) {
+        const block = blocks[i];
+        const blockText = block.map(p => p.text).join("\n");
+        const first = block[0] ? block[0].text : "";
+        const question = normalizeText(
+          first.replace(/^câu\s*\d+\s*[:\.]?\s*/i, "")
+        ) || `Câu ${i + 1}`;
+
+        const { options, answer } = extractOptionsAndAnswer(block);
+
+        quiz.push({
+          question,
+          options,
+          answer,
+          image: images[i] || null
+        });
+      }
+
+      return quiz;
+    }
+
+    function setImage(src) {
+      const box = el("imageBox");
+      if (!src) {
+        box.innerHTML = `<div class="placeholder">Ảnh trong file sẽ hiển thị ở đây nếu câu đó có hình.</div>`;
+        return;
+      }
+      box.innerHTML = `<img src="${src}" alt="Hình minh họa">`;
+    }
+
+    function updateStats() {
+      el("correctCount").textContent = state.correct;
+      el("wrongCount").textContent = state.wrong;
+      el("doneCount").textContent = state.current;
+      el("totalCount").textContent = state.quiz.length;
+      el("progressText").textContent = `${state.current} / ${state.quiz.length}`;
+      const pct = state.quiz.length ? Math.round((state.current / state.quiz.length) * 100) : 0;
+      el("progressBar").style.width = `${pct}%`;
+      el("qCount").textContent = `${Math.min(state.current + 1, state.quiz.length || 1)} / ${state.quiz.length}`;
+    }
+
+    function renderQuestion() {
+      const hasQuiz = state.quiz.length > 0;
+      el("emptyState").style.display = hasQuiz ? "none" : "grid";
+      el("quizWrap").style.display = hasQuiz ? "flex" : "none";
+      el("finishBtn").disabled = !hasQuiz;
+
+      if (!hasQuiz) {
+        el("statusText").textContent = "Chưa có đề.";
+        updateStats();
+        setImage(null);
+        return;
+      }
+
+      const q = state.quiz[state.current];
+      if (!q) return;
+
+      el("statusText").textContent = `Đang làm câu ${state.current + 1}`;
+      el("qBadge").textContent = `Câu ${state.current + 1}`;
+      el("qMeta").textContent = "Chọn đáp án đúng";
+      el("qTitle").textContent = q.question;
+      setImage(q.image);
+
+      const options = el("options");
+      options.innerHTML = "";
+
+      for (const letter of ["A", "B", "C", "D"]) {
+        const text = q.options[letter] || "(không tìm thấy nội dung)";
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.innerHTML = `<div class="letter">${letter}</div><div style="white-space:pre-wrap;flex:1">${escapeHtml(text)}</div>`;
+        btn.onclick = () => handleChoice(letter, btn);
+        options.appendChild(btn);
+      }
+
+      updateStats();
+    }
+
+    function lockOptions() {
+      [...document.querySelectorAll(".option")].forEach(btn => btn.disabled = true);
+    }
+
+    function handleChoice(letter, btn) {
+      const q = state.quiz[state.current];
+      if (!q) return;
+
+      if (letter === q.answer) {
+        state.correct += 1;
+        state.current += 1;
+        btn.classList.add("correct");
+        flashGreen();
+        showToast("đúm òi, giỏi tóa", "ok");
+        lockOptions();
+        updateStats();
+
+        setTimeout(() => {
+          if (state.current >= state.quiz.length) {
+            showToast("bé làm giỏi quasaaaaaaaaaaaa", "ok", 2000);
+            launchHearts(44);
+            el("statusText").textContent = "Hoàn thành rồi.";
+            setImage(null);
+            document.getElementById("quizWrap").style.display = "none";
+            document.getElementById("emptyState").style.display = "grid";
+            document.getElementById("emptyState").innerHTML = `
+              <div>
+                <div class="big">Xong rồi nè 💗</div>
+                <div class="hint">bé làm giỏi quasaaaaaaaaaaaa</div>
+              </div>
+            `;
+            updateStats();
+          } else {
+            renderQuestion();
+          }
+        }, 260);
+      } else {
+        state.wrong += 1;
+        btn.classList.add("wrong");
+        showToast("Bống nghĩ kĩ lại xem", "bad");
+        updateStats();
+      }
+    }
+
+    function resetAll() {
+      state.quiz = [];
+      state.images = [];
+      state.current = 0;
+      state.correct = 0;
+      state.wrong = 0;
+      state.answered = false;
+      el("fileInput").value = "";
+      el("statusText").textContent = "Chưa có đề.";
+      el("progressBar").style.width = "0%";
+      el("progressText").textContent = "0 / 0";
+      document.getElementById("quizWrap").style.display = "none";
+      document.getElementById("emptyState").style.display = "grid";
+      document.getElementById("emptyState").innerHTML = `
+        <div>
+          <div class="big">Chọn file .docx để bắt đầu</div>
+          <div class="hint">Web sẽ tự đọc câu hỏi, tách A/B/C/D, và phản hồi ngay khi bạn chọn đáp án.</div>
+        </div>
+      `;
+      setImage(null);
+      updateStats();
+    }
+
+    el("fileInput").addEventListener("change", async (e) => {
+      try {
+        const file = e.target.files?.[0];
+        if (!file) return;
+
+        el("statusText").textContent = "Đang đọc file...";
+        const zip = new PizZip(await file.arrayBuffer());
+        const xmlFile = zip.file("word/document.xml");
+        if (!xmlFile) {
+          showToast("Không tìm thấy document.xml", "bad", 1700);
+          return;
+        }
+
+        const xml = xmlFile.asText();
+        const images = collectImages(zip);
+        const quiz = buildQuizFromDocxXml(xml, images);
+
+        if (!quiz.length) {
+          showToast("Không tách được câu hỏi", "bad", 1700);
+          return;
+        }
+
+        state.quiz = quiz;
+        state.current = 0;
+        state.correct = 0;
+        state.wrong = 0;
+        el("finishBtn").disabled = false;
+        renderQuestion();
+      } catch (err) {
+        console.error(err);
+        showToast("Lỗi đọc file", "bad", 1700);
+        alert("Lỗi đọc file: " + (err?.message || err));
+      }
+    });
+
+    el("reloadBtn").addEventListener("click", resetAll);
+
+    el("finishBtn").addEventListener("click", () => {
+      if (!state.quiz.length) return;
+      const total = state.quiz.length;
+      const score = state.correct;
+      showToast(`Kết quả: ${score}/${total}`, score === total ? "ok" : "bad", 2200);
+    });
+
+    resetAll();
+  </script>
+</body>
+</html>
